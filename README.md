@@ -105,15 +105,9 @@ Feature importance describes how the fitted model uses features; it does not pro
 
 The project includes a web interface where users can enter the six input features and receive a medical insurance cost prediction.
 
-**Application screenshot:**
+### Application Preview
 
-Add a screenshot of the running Streamlit app here.
-
-For example, save a screenshot as `values/app-preview.png`:
-
-```markdown
 ![Streamlit application preview](values/app-preview.png)
-```
 
 ## ⚙️ Project Structure
 
@@ -123,9 +117,6 @@ Insurance-Machine-Learning-Project/
 ├── data/
 │   └── raw/
 │       └── insurance.csv
-│
-├── models/
-│   └── insurance_model.joblib
 │
 ├── notebooks/
 │   └── theFirst.py
@@ -141,7 +132,8 @@ Insurance-Machine-Learning-Project/
 │   ├── LinearReggresion.png
 │   ├── chart-bar.png
 │   ├── random_forest_5depth.png
-│   └── random_forest_maxdepth.png
+│   ├── random_forest_maxdepth.png
+│   └── app-preview.png
 │
 ├── .gitignore
 ├── README.md
