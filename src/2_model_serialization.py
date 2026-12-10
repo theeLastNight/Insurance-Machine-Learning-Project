@@ -1,17 +1,25 @@
 import joblib
-import os
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, RobustScaler
+from pathlib import Path
 
+
+
+# Project paths
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DATA_PATH = BASE_DIR / "data" / "raw" / "insurance.csv"
+MODEL_DIR = BASE_DIR / "models"
+MODEL_PATH = MODEL_DIR / "insurance_model.joblib"
 
 # Create models directory
-os.makedirs("./models", exist_ok=True)
+MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
-
-df = pd.read_csv("./data/raw/insurance.csv")
+# Load dataset
+df = pd.read_csv(DATA_PATH)
 
 # Remove duplicates
 df = df.drop_duplicates()
@@ -56,7 +64,7 @@ print("-------------------------------------------------------------------------
 # Save trained pipeline
 joblib.dump(
     model_pipeline,
-    "./models/insurance_model.joblib"
+    MODEL_PATH
 )
 
 print("Model saved successfully!")

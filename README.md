@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 # 🏥 Insurance Cost Prediction
 
@@ -80,7 +80,8 @@ Two regression models were evaluated on the same held-out test set.
 | **Tuned Random Forest** | **2,388.85** | **4,217.72** | **0.9032** |
 
 <blockquote>
-  <strong>🏆 Selected model: Tuned Random Forest Regressor</strong><br>
+  <strong>🏆 Selected model: Tuned Random Forest Regressor</strong>
+
   It achieved lower MAE and RMSE, and a higher R² score than Linear Regression on this test split.
 </blockquote>
 
@@ -96,15 +97,19 @@ Two regression models were evaluated on the same held-out test set.
 
 ### Feature Importance
 
-The model's feature-importance analysis identified `smoker_yes` as the most influential feature, followed by BMI and age. Feature importance describes how the fitted model uses features; it does not prove causation.
+The model's feature-importance analysis identified `smoker_yes` as the most influential feature, followed by BMI and age.
+
+Feature importance describes how the fitted model uses features; it does not prove causation.
 
 ## 🖥️ Streamlit Application
 
-The project includes a simple web interface where a user can enter the six input features and receive a model prediction.
+The project includes a web interface where users can enter the six input features and receive a medical insurance cost prediction.
 
-**Application screenshot:** Add a screenshot of the running Streamlit app here.
+**Application screenshot:**
 
-For example, save a screenshot as `values/app-preview.png`, then replace this line with:
+Add a screenshot of the running Streamlit app here.
+
+For example, save a screenshot as `values/app-preview.png`:
 
 ```markdown
 ![Streamlit application preview](values/app-preview.png)
@@ -113,35 +118,46 @@ For example, save a screenshot as `values/app-preview.png`, then replace this li
 ## ⚙️ Project Structure
 
 ```text
-Insurance/
+Insurance-Machine-Learning-Project/
+│
 ├── data/
 │   └── raw/
 │       └── insurance.csv
+│
 ├── models/
 │   └── insurance_model.joblib
+│
 ├── notebooks/
 │   └── theFirst.py
+│
 ├── src/
-│   ├── 03_preprocessing.py
-│   ├── 04_model_serialization.py
-│   ├── 05_model_loading.py
-│   └── 06_app.py
+│   ├── 1_preprocessing.py
+│   ├── 2_model_serialization.py
+│   ├── 3_model_loading.py
+│   └── 4_app.py
+│
 ├── values/
-│   └── charts and screenshots
+│   ├── Best_Model.png
+│   ├── LinearReggresion.png
+│   ├── chart-bar.png
+│   ├── random_forest_5depth.png
+│   └── random_forest_maxdepth.png
+│
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
+**Note:** The `models/` directory and its `.joblib` file are generated locally when the model-training script is executed. They are excluded from GitHub.
+
 ## 🚀 Getting Started
 
 ### 1. Clone the repository
 
-Replace `YOUR_USERNAME` with your GitHub username:
-
 ```bash
-git clone https://github.com/YOUR_USERNAME/Insurance.git
-cd Insurance
+git clone https://github.com/theeLastNight/Insurance-Machine-Learning-Project.git
+
+cd Insurance-Machine-Learning-Project
 ```
 
 ### 2. Install the dependencies
@@ -150,25 +166,29 @@ cd Insurance
 python -m pip install -r requirements.txt
 ```
 
-### 3. Make the trained model available
+### 3. Train and save the model
 
-The Streamlit app expects the model file at:
-
-```text
-models/insurance_model.joblib
-```
-
-The model file is excluded from Git by the current `.gitignore`. Therefore, make sure the trained model file is available locally before starting the app. You can recreate it by running your model-serialization script with the working directory and file paths configured for your project structure.
-
-### 4. Run the Streamlit app
-
-From the project root:
+The trained model is not included in this repository. Run the following command to train the model and generate the required file:
 
 ```bash
-streamlit run src/06_app.py
+python src/2_model_serialization.py
 ```
 
-Streamlit will provide a local URL in the terminal. Open that URL in your browser.
+This script will:
+
+- Load the insurance dataset.
+- Remove duplicate records.
+- Build the preprocessing and Random Forest pipeline.
+- Train the model.
+- Save the trained pipeline to `models/insurance_model.joblib`.
+
+### 4. Run the Streamlit application
+
+```bash
+python -m streamlit run src/4_app.py
+```
+
+Streamlit will provide a local URL in the terminal. Open that URL in your browser to use the application.
 
 ## 📈 Evaluation Notes
 
